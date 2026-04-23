@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1><i class="fa-solid fa-layer-group"></i> TaskFlow</h1>
+        <p>Ronaldy Schvendtner Projeto</p>
+      </div>
+
+      <nav class="menu">
+        <a href="#" class="tab-link active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#" class="tab-link" data-tab="tasks">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Tarefas</span>
+        </a>
+
+        <a href="#" class="tab-link" data-tab="productivity">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Produtividade</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="dashboard" class="tab-content active">
+        <header class="topbar">
+          <h2><i class="fa-solid fa-chart-pie"></i> Dashboard</h2>
+          <p>Visão geral elegante do seu sistema.</p>
+        </header>
+
+        <div class="task-card" style="margin-bottom: 24px;">
+          <h3><i class="fa-solid fa-sparkles"></i> Bem-vindo ao TaskFlow</h3>
+          <p>
+            Seu painel de tarefas agora tem uma base mais visual e mais profissional.
+            Aqui você vai conseguir acompanhar tarefas, produtividade e evolução do sistema.
+          </p>
+        </div>
+
+        <section class="tasks-section" style="margin-bottom: 24px;">
+          <div class="tasks-grid">
+            <div class="task-card">
+              <h3><i class="fa-solid fa-list"></i> Total de tarefas</h3>
+              <p id="total-tasks">0 tarefas cadastradas</p>
+            </div>
+
+            <div class="task-card">
+              <h3><i class="fa-solid fa-clock"></i> Pendentes</h3>
+              <p id="pending-tasks">Em breve com status real</p>
+            </div>
+
+            <div class="task-card">
+              <h3><i class="fa-solid fa-circle-check"></i> Concluídas</h3>
+              <p id="completed-tasks">Em breve com status real</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tasks-section">
+          <div class="tasks-grid">
+            <div class="task-card">
+              <h3><i class="fa-solid fa-chart-column"></i> Distribuição das tarefas</h3>
+              <canvas id="tasksChart"></canvas>
+            </div>
+
+            <div class="task-card">
+              <h3><i class="fa-solid fa-chart-line"></i> Evolução semanal</h3>
+              <canvas id="weeklyChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="tasks" class="tab-content">
+        <header class="topbar">
+          <h2><i class="fa-solid fa-clipboard-list"></i> Minhas Tarefas</h2>
+          <p>Gerencie suas tarefas aqui.</p>
+        </header>
+
+        <section class="task-form-section">
+          <form id="task-form" class="task-form">
+            <input type="text" id="title" placeholder="Título da tarefa" required>
+            <textarea id="description" placeholder="Descrição da tarefa"></textarea>
+            <button type="submit">
+              <i class="fa-solid fa-plus"></i>
+              Criar tarefa
+            </button>
+          </form>
+        </section>
+
+        <section class="tasks-section">
+          <div id="tasks-container" class="tasks-grid"></div>
+        </section>
+      </section>
+
+      <section id="productivity" class="tab-content">
+        <header class="topbar">
+          <h2><i class="fa-solid fa-fire"></i> Produtividade</h2>
+          <p>Métricas e acompanhamento visual.</p>
+        </header>
+
+        <section class="tasks-section">
+          <div class="tasks-grid">
+            <div class="task-card">
+              <h3><i class="fa-solid fa-chart-simple"></i> Performance</h3>
+              <canvas id="productivityChart"></canvas>
+            </div>
+
+            <div class="task-card">
+              <h3><i class="fa-solid fa-bars-progress"></i> Prioridades</h3>
+              <canvas id="priorityChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <div class="task-card" style="margin-top: 24px;">
+          <h3><i class="fa-solid fa-lightbulb"></i> Área estratégica</h3>
+          <p>
+            Depois podemos ligar essa parte ao backend para mostrar tarefas concluídas,
+            pendentes, prioridades, datas e métricas reais.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
